@@ -1,0 +1,21 @@
+{
+  "name": "tailwatch-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TailWatch agent: transparent rule-based screening of Solana memecoin pools (CoinGecko / GeckoTerminal + read-only Solana RPC), mock-SOL paper vault, hash-chained decision log. DRY_RUN only - no real money, no transactions, no wallet.",
+  "scripts": {
+    "build": "tsc",
+    "cycle": "tsx src/index.ts",
+    "dev": "tsx src/index.ts --once",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

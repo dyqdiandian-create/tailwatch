@@ -1,0 +1,88 @@
+{
+  "cashSol": 67,
+  "positions": [
+    {
+      "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+      "symbol": "CATE",
+      "amountSol": 3,
+      "entryPrice": 0.019499964396812893,
+      "currentPrice": 0.01942890868111313,
+      "pnlPct": -0.36438895094278856
+    },
+    {
+      "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+      "symbol": "AVA",
+      "amountSol": 3,
+      "entryPrice": 0.008091182485871585,
+      "currentPrice": 0.008038099232545585,
+      "pnlPct": -0.6560629848441932
+    },
+    {
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "symbol": "STONK",
+      "amountSol": 5,
+      "entryPrice": 0.05533626089409144,
+      "currentPrice": 0.05495636264678031,
+      "pnlPct": -0.6865267749807258
+    },
+    {
+      "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+      "symbol": "ANSEM",
+      "amountSol": 3,
+      "entryPrice": 0.020304319923737622,
+      "currentPrice": 0.0202801457997882,
+      "pnlPct": -0.11905901818046215
+    },
+    {
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "symbol": "CLAUDIA",
+      "amountSol": 5,
+      "entryPrice": 0.014168174630027671,
+      "currentPrice": 0.014213178281891602,
+      "pnlPct": 0.31763902576801495
+    },
+    {
+      "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+      "symbol": "baton",
+      "amountSol": 2,
+      "entryPrice": 0.0034532527601147727,
+      "currentPrice": 0.0034532527601147727,
+      "pnlPct": 0
+    },
+    {
+      "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+      "symbol": "STRK",
+      "amountSol": 3,
+      "entryPrice": 0.04603590481733009,
+      "currentPrice": 0.04583527080515423,
+      "pnlPct": -0.4358207207438824
+    },
+    {
+      "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+      "symbol": "mihao",
+      "amountSol": 3,
+      "entryPrice": 0.0030052865046318283,
+      "currentPrice": 0.002985197151268308,
+      "pnlPct": -0.6684671605372099
+    },
+    {
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "symbol": "JOB",
+      "amountSol": 3,
+      "entryPrice": 0.0032951511185663747,
+      "currentPrice": 0.003302248216585235,
+      "pnlPct": 0.21538004672598685
+    },
+    {
+      "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+      "symbol": "PsyopAnime",
+      "amountSol": 3,
+      "entryPrice": 0.0004677020386117733,
+      "currentPrice": 0.0004732853062147491,
+      "pnlPct": 1.1937659325898937
+    }
+  ],
+  "totalValueSol": 99.956516,
+  "totalPnlPct": -0.04,
+  "updatedAt": "2026-12-09T02:17:27.883Z"
+}
