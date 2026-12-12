@@ -6,8 +6,8 @@
       "symbol": "CATE",
       "amountSol": 3,
       "entryPrice": 0.019499964396812893,
-      "currentPrice": 0.01942890868111313,
-      "pnlPct": -0.36438895094278856
+      "currentPrice": 0.019112064465359645,
+      "pnlPct": -1.9892340496613803
     },
     {
       "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
@@ -22,8 +22,8 @@
       "symbol": "STONK",
       "amountSol": 5,
       "entryPrice": 0.05533626089409144,
-      "currentPrice": 0.05495636264678031,
-      "pnlPct": -0.6865267749807258
+      "currentPrice": 0.053675314299274524,
+      "pnlPct": -3.0015519082429782
     },
     {
       "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
@@ -38,8 +38,8 @@
       "symbol": "CLAUDIA",
       "amountSol": 5,
       "entryPrice": 0.014168174630027671,
-      "currentPrice": 0.014213178281891602,
-      "pnlPct": 0.31763902576801495
+      "currentPrice": 0.011762036988287834,
+      "pnlPct": -16.982693286687265
     },
     {
       "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
@@ -62,8 +62,8 @@
       "symbol": "mihao",
       "amountSol": 3,
       "entryPrice": 0.0030052865046318283,
-      "currentPrice": 0.002985197151268308,
-      "pnlPct": -0.6684671605372099
+      "currentPrice": 0.00307421349887163,
+      "pnlPct": 2.293524897994565
     },
     {
       "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
@@ -82,7 +82,7 @@
       "pnlPct": 1.1937659325898937
     }
   ],
-  "totalValueSol": 99.956516,
-  "totalPnlPct": -0.04,
-  "updatedAt": "2026-12-09T02:17:27.883Z"
+  "totalValueSol": 99.015863,
+  "totalPnlPct": -0.98,
+  "updatedAt": "2026-12-12T02:34:31.747Z"
 }

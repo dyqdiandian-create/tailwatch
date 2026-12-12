@@ -1,0 +1,79 @@
+1
+00:00:00,400 --> 00:00:08,179
+This is TailWatch, an autonomous sentinel agent for the Solana long tail, built for the Long Tail hackathon, AI agents track.
+
+2
+00:00:08,979 --> 00:00:21,645
+Every fifteen minutes, TailWatch screens live Solana pools with CoinGecko Onchain data, verifies each candidate on-chain, scores it with transparent rules, and manages a simulated portfolio.
+
+3
+00:00:21,645 --> 00:00:24,081
+It is DRY RUN only.
+
+4
+00:00:24,081 --> 00:00:27,004
+No wallet, no signing, no transactions.
+
+5
+00:00:27,004 --> 00:00:28,465
+Mock SOL only.
+
+6
+00:00:29,265 --> 00:00:31,174
+Here is a live cycle.
+
+7
+00:00:31,174 --> 00:00:36,136
+Twenty trending and twenty new pools come in, deduped to a twenty-token universe.
+
+8
+00:00:36,136 --> 00:00:42,244
+The agent enriches the top candidates with read-only Solana RPC: mint and freeze authority, holder concentration.
+
+9
+00:00:42,244 --> 00:00:44,152
+Then it scores every token.
+
+10
+00:00:44,152 --> 00:00:52,932
+Watch the flags: a pool younger than one hour, a twenty-four-hour pump over five hundred percent, a mint authority that was never renounced.
+
+11
+00:00:52,932 --> 00:00:55,222
+Every point has a written reason.
+
+12
+00:00:56,022 --> 00:00:59,016
+Every decision is appended to a hash-chained log.
+
+13
+00:00:59,016 --> 00:01:06,500
+Each entry links to the previous one by SHA-256, cites its data source, and lists the rule behind every point.
+
+14
+00:01:06,500 --> 00:01:10,991
+Anyone can replay exactly what the agent saw, and why it acted.
+
+15
+00:01:11,791 --> 00:01:23,308
+The dashboard renders the same real data: the mock vault, one hundred mock SOL at start, at most ten positions, marked to market each cycle, and the full decision history with scores and reasons.
+
+16
+00:01:24,108 --> 00:01:32,820
+In our latest verified run: twenty new decisions, eighty hash-chained entries in total, and the vault at ninety-nine point zero two mock SOL.
+
+17
+00:01:32,820 --> 00:01:41,153
+When a data source fails, like the public RPC throttling holder lookups, the agent says unverified and scores neutrally, instead of guessing.
+
+18
+00:01:41,953 --> 00:01:48,671
+TailWatch runs with one command, needs no API key to start, and never touches real funds.
+
+19
+00:01:48,671 --> 00:01:51,610
+Screen, verify, score, decide, and prove it.
+
+20
+00:01:51,610 --> 00:01:52,870
+Thanks for watching.

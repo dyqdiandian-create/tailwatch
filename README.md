@@ -11,11 +11,11 @@
 
 TailWatch is a 24/7 autonomous agent that screens Solana long-tail tokens using live CoinGecko Onchain API data, verifies each candidate against read-only Solana RPC, scores it with transparent rules, and manages a simulated portfolio — with a fully auditable decision log.
 
-- **Live data first:** every number in a decision comes from the CoinGecko Onchain API (price, liquidity, volume, market cap, pool age).
-- **On-chain verification:** read-only Solana RPC checks (`getTokenSupply`, `getTokenLargestAccounts`, `getAccountInfo`) confirm mint/freeze authority and holder concentration before any simulated position.
+- **Live data first:** every number in a decision comes from live CoinGecko Onchain data — the public GeckoTerminal API by default (price, liquidity, volume, market cap, pool age), with an optional batched CoinGecko Pro price cross-check when an API key is configured.
+- **On-chain verification:** read-only Solana RPC checks (`getAccountInfo` on the mint account, `getTokenLargestAccounts`) confirm mint/freeze authority, supply, and holder concentration before any simulated position.
 - **Transparent scoring:** rule-based scoring, no black box — every score lists the rule that produced it.
 - **Simulated portfolio:** mock SOL only. Every buy/sell is a simulated position in a mock vault.
-- **Auditable log:** every decision is appended to a hash-chained JSONL decision log (`data/*.jsonl`), committed to this repo as public evidence.
+- **Auditable log:** every decision is appended to a hash-chained JSONL decision log (`agent/data/decisions.jsonl`), committed to this repo as public evidence.
 
 ## DRY_RUN declaration
 
@@ -35,13 +35,13 @@ TailWatch never connects a wallet, never signs anything, and never submits a tra
 ┌────────────────┐   ┌───────────▼───────────┐   ┌──────────────────┐
 │ Solana RPC     │──▶│      TailWatch agent   │──▶│  Mock vault      │
 │ (read-only)    │   │  screen → verify →     │   │  100 mock SOL    │
-│ getTokenSupply │   │  score → decide        │   │  ≤10 positions   │
+│ getAccountInfo │   │  score → decide        │   │  ≤10 positions   │
 │ getTokenLargest│   └───────────┬───────────┘   └──────────────────┘
 │ Accounts       │               │
 │ getAccountInfo │               ▼
 └────────────────┘   ┌──────────────────────────┐
                      │  Hash-chained decision   │
-                     │  log (data/*.jsonl)      │
+                     │  log (agent/data/)      │
                      └──────────────────────────┘
                                  │
                                  ▼
@@ -55,15 +55,34 @@ TailWatch never connects a wallet, never signs anything, and never submits a tra
 
 ```bash
 git clone https://github.com/dyqdiandian-create/tailwatch.git
-cd tailwatch
-cp .env.example .env   # set COINGECKO_API_KEY and SOLANA_RPC_URL
+cd tailwatch/agent
 npm install
-npm start              # starts the agent loop (DRY_RUN)
+npm run cycle -- --once   # one DRY_RUN cycle, then exit (no API key needed)
+npm run cycle             # loop mode: one cycle every 15 minutes
 ```
 
-- The agent polls CoinGecko Onchain data on a fixed interval, screens new pools/tokens, verifies candidates on-chain, scores them, and records every decision.
-- The dashboard in `web/` renders the mock portfolio and the decision log.
+- **No API key needed to start.** Without a key, the agent runs fully on the
+  free public GeckoTerminal API (CoinGecko's onchain data layer) plus
+  read-only Solana RPC.
+- Optional: copy `agent/.env.example` to `agent/.env` and set
+  `COINGECKO_API_KEY` to enable the batched CoinGecko Pro price cross-check
+  (`simple/token_price`), and/or `SOLANA_RPC_URL` to a dedicated endpoint
+  for better holder-concentration coverage (the public RPC throttles
+  `getTokenLargestAccounts`).
+- Dashboard: `cd ../web && sh sync-data.sh && python3 -m http.server 8000`,
+  then open http://localhost:8000 — it renders the mock portfolio and the
+  decision log from `web/data/`.
 - No wallet, no private key, no signing — nothing in `.env` can move funds.
+
+## Verified live run (2026-12-12)
+
+One full DRY_RUN cycle with no API key (`npm run cycle -- --once`, ~69s,
+exit code 0): 20 trending + 20 new Solana pools screened to a 20-token
+universe, 8 tokens enriched via read-only Solana RPC, 20 new decisions
+appended (15 WATCH, 5 FLAG). The hash-chained decision log stands at
+**80 entries** (seq 1–80, chain re-verified), and the mock vault is at
+**99.02 mock SOL** (−0.98% from the 100 mock SOL start; cash 67 mock SOL,
+10 positions). Demo video: [`demo/tailwatch-demo.mp4`](demo/tailwatch-demo.mp4).
 
 ## Data attribution
 
@@ -73,9 +92,8 @@ npm start              # starts the agent loop (DRY_RUN)
 
 Solana is used **read-only**, via public RPC:
 
-- `getTokenSupply` — total supply of a candidate mint.
-- `getTokenLargestAccounts` — holder concentration (top-holder share).
-- `getAccountInfo` — mint authority / freeze authority status of the mint account.
+- `getAccountInfo` — mint account state: mint authority / freeze authority status and total supply.
+- `getTokenLargestAccounts` — holder concentration (top-10 holder share).
 
 No wallet connection, no signing, no transactions, no program interaction.
 
