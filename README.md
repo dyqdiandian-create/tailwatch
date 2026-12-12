@@ -84,9 +84,73 @@ appended (15 WATCH, 5 FLAG). The hash-chained decision log stands at
 **99.02 mock SOL** (−0.98% from the 100 mock SOL start; cash 67 mock SOL,
 10 positions). Demo video: [`demo/tailwatch-demo.mp4`](demo/tailwatch-demo.mp4).
 
+## Screenshots
+
+A live DRY_RUN cycle (2026-12-12, no API key, public GeckoTerminal data):
+
+![Live cycle terminal output](docs/screenshot-live-cycle.png)
+
+The hash-chained decision log (entry #80 of 80, with per-rule reasons and
+data-source citations):
+
+![Hash-chained decision log](docs/screenshot-decision-log.png)
+
+The dashboard (`web/`) rendering the mock vault and open simulated positions:
+
+![Dashboard](docs/screenshot-dashboard.png)
+
 ## Data attribution
 
 **Data provided by CoinGecko.**
+
+## How Coingecko API is used
+
+CoinGecko data is TailWatch's primary market-data source. By default — with
+no API key — the agent uses the public GeckoTerminal API (CoinGecko's onchain
+data layer, `https://api.geckoterminal.com/api/v2`); an optional CoinGecko
+Pro key adds one batched price cross-check per cycle. The code lives in
+[`agent/src/geckoterminal.ts`](agent/src/geckoterminal.ts) and
+[`agent/src/coingecko.ts`](agent/src/coingecko.ts).
+
+**Universe screening (every cycle, no key needed):**
+
+- `GET /networks/solana/trending_pools` and
+  `GET /networks/solana/new_pools` — the two pool lists are merged, deduped
+  by base-token mint (the deeper-liquidity pool wins), SOL/stablecoins are
+  skipped, and the top 20 by liquidity form the cycle's universe.
+- Fields read from each pool: `address`, `name` (symbol), the base-token
+  mint and DEX from `relationships`, `base_token_price_usd`,
+  `price_change_percentage.h24`, `reserve_in_usd` (liquidity),
+  `volume_usd.h24`, `transactions.h24` buys/sells, `pool_created_at`, and
+  `fdv_usd`.
+- How they drive decisions (`agent/src/scoring.ts`): liquidity scores 0–25
+  and hard-skips pools under $10k; pool age scores 0–20 and flags pools
+  younger than 1h; the 24h price change scores 0–10, flags suspected pumps
+  over +500% and hard-skips collapses under −80%; 24h volume/liquidity
+  scores 0–15; the 24h buy share scores 0–10. The USD price is the simulated
+  entry price and marks open mock positions to market each cycle.
+
+**Trend check for top candidates:**
+
+- `GET /networks/solana/pools/{poolAddress}/ohlcv/day?aggregate=1&limit=7` —
+  fetched for ENTER/WATCH candidates while the per-cycle request budget
+  remains. The 7 daily closes feed a re-score: a 7-day trend under −50%
+  while the 24h change is positive is flagged as a possible dead-cat bounce.
+
+**Optional CoinGecko Pro cross-check (only when `COINGECKO_API_KEY` is set):**
+
+- One batched `GET https://pro-api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=<all universe mints>&vs_currencies=usd`
+  per cycle, authenticated with the `x-cg-pro-api-key` header. Where Pro
+  returns a price it replaces the GeckoTerminal price for that mint, and the
+  agent logs how many mints diverged by more than 5%. GeckoTerminal stays
+  the pool source either way — the Pro call is a price cross-check, never a
+  requirement, and the agent runs fully without a key.
+
+Every decision in the hash-chained log cites the endpoints behind it (e.g.
+`geckoterminal:/networks/solana/trending_pools`,
+`geckoterminal:/networks/solana/pools/{poolAddress}/ohlcv/day`, and
+`coingecko-pro:/simple/token_price/solana` when a key is configured), so any
+score can be traced back to the CoinGecko data that produced it.
 
 ## How Solana is used
 
